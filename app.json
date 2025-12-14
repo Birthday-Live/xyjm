@@ -4,7 +4,7 @@
     "slug": "jiamiya",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/newicon.png",
     "scheme": "jiamiya",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
