@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import {
   Alert,
   Image,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -42,6 +43,20 @@ export default function Index() {
     }
     await Clipboard.setStringAsync(output);
     Alert.alert("已复制到剪贴板");
+  };
+
+  const repoUrl = "https://github.com/zmrlft/jiamiya";
+  const handleOpenRepo = async () => {
+    try {
+      const supported = await Linking.canOpenURL(repoUrl);
+      if (!supported) {
+        Alert.alert("提示", "无法打开链接");
+        return;
+      }
+      await Linking.openURL(repoUrl);
+    } catch {
+      Alert.alert("提示", "无法打开链接");
+    }
   };
 
   const inputCount = input.length;
@@ -129,7 +144,14 @@ export default function Index() {
           <Text style={styles.tipHighlight}>加密功能：</Text>
           将普通文本转换为海鲜市场防封文本，使其无法识别为敏感信息
           <Text style={styles.tipHighlight}>使用须知：</Text>
-          本应用完全免费，仅用于改进您的海鲜市场使用体验，请勿用于非法用途
+          本应用完全免费，仅用于改进您的海鲜市场使用体验，请勿用于非法用途！全部代码已开源在{" "}
+          <Text
+            style={styles.link}
+            onPress={handleOpenRepo}
+            accessibilityRole="link"
+          >
+            {repoUrl}
+          </Text>
         </Text>
       </View>
     </ScrollView>
@@ -279,5 +301,9 @@ const styles = StyleSheet.create({
   tipHighlight: {
     color: "#f4b51f",
     fontWeight: "700",
+  },
+  link: {
+    color: "#2563eb",
+    textDecorationLine: "underline",
   },
 });

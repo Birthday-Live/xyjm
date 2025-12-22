@@ -1,50 +1,53 @@
-# Welcome to your Expo app 👋
+# 加密鸭对话加密工具（Expo / RN）
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+一个跨三端（Android / iOS / Web）的文本加密小工具。将输入内容转换为 HTML/XML 数值字符引用格式（例如 “你” → `&#20320;`），便于在特定场景中规避敏感词识别(小黄鱼)；支持一键复制结果。
 
-## Get started
+![软件截图](docs/screen.jpg)
 
-1. Install dependencies
+## 如何使用（三种方式）
 
-   ```bash
-   npm install
-   ```
+1. 访问https://jiamiya.vercel.app/即可使用（免费服务器部署可能会卡）
 
-2. Start the app
+2. 点击 [release](https://github.com/zmrlft/jiamiya/releases) 下载安卓安装包（直接在安卓手机运行）
 
-   ```bash
-   npx expo start
-   ```
+3. ios 暂未打包（因为作者没有开发者账号），如需要在苹果设备上运行请克隆本仓库到本地，参考下面的二次开发运行。
 
-In the output, you'll find options to open the app in a
+## 二次开发
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1. 安装依赖
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. 启动开发服务器
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. 手机扫码，安卓需要提前下载 expo go 软件，苹果直接用自带相机软件扫码即可
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 使用方式
 
-## Join the community
+1. 在“输入文本”区域输入内容
+2. 点击“加密消息”生成结果
+3. 点击“复制结果”一键复制
 
-Join our community of developers creating universal apps.
+## 技术栈
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Expo + React Native
+
+## 目录结构（核心）
+
+- `app/index.tsx`：主页面 UI 与业务逻辑
+- `app/_layout.tsx`：路由布局与导航配置
+- `assets/images/newicon.png`：头部图标
+
+## 实现说明
+
+编码逻辑按字符遍历字符串，对每个字符取 Unicode 十进制码点并拼接为 `&#{codePoint};` 形式，确保对 Emoji 等扩展字符也能正确处理。
+
+## 免责声明与合规使用
+
+本项目仅用于技术研究、学习与正当用途（例如文本编码、字符集转换、数据清洗等）。请在遵守当地法律法规、平台规则与第三方服务条款的前提下使用。本项目不提供、也不鼓励任何规避平台审核、绕过风控或传播违法违规内容的用途。由使用者自行承担一切使用风险与法律责任，作者不承担任何因使用本项目而产生的直接或间接责任。本说明不构成法律意见，如有合规疑问请咨询专业人士。
