@@ -6,7 +6,7 @@
 
 ## 如何使用（三种方式）
 
-1. 访问https://jiamiya.vercel.app/即可使用（免费服务器部署可能会卡）
+1. 访问https://jiamiya.vercel.app/ 即可使用（免费服务器部署可能会卡）
 
 2. 点击 [release](https://github.com/zmrlft/jiamiya/releases) 下载安卓安装包（直接在安卓手机运行）
 
